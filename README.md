@@ -1,4 +1,4 @@
-# 동현전 v1.04
+# 동현전 v1.05
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23768831.svg)](https://doi.org/10.5281/zenodo.23768831)
 
