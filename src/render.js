@@ -451,11 +451,11 @@ function hash(x,y,s=0){ let h=(x*374761393+y*668265263+s*982451653)>>>0; h=(h^(h
 const TC0={grass:'#a6b98b',grassB:'#acbe91',grass2:'#91a879',grass3:'#bed0a5',tree:'#567c61',tree2:'#355947',trunk:'#77644c',
   rock:'#9ba29b',rock2:'#707e7d',snow:'#eeeede',water:'#548f9f',water2:'#3b7389',wave:'#a9c9ce',sand:'#ddd3ad',sand2:'#b8ac86',
   road:'#a3aba7',road2:'#798b85',road3:'#e4e2cc',plank:'#a3ada9',plank2:'#61777c',plank3:'#d1d8cb',foam:'#dfebe3',deep:'#437c90',bank:'#6b8973',river:'#6ba4ae',river2:'#4d8596',
-  fl:['#fff7e0','#ffd34d','#ffb3c7'],flRate:3,treeTop:null,sparkle:'rgba(235,246,255,.85)'};
+  fl:['#fff7e0','#ffd34d','#ffb3c7'],flRate:3,treeTop:null,sparkle:'rgba(235,246,255,.85)',pine:.2,treeAlt:null,altRate:4};
 const THEMES={
-  coast:{grass:'#b1bd94',grassB:'#b6c29a',tree:'#4e8270',tree2:'#315e52',water:'#4d91a3',water2:'#316f87',deep:'#3b7d94',sand:'#e4d6b0',wave:'#b4d5d4',foam:'#edf0d9'},
-  highland:{grass:'#a1b29f',grassB:'#a7b8a5',grass2:'#8b9f90',grass3:'#c0cdb6',tree:'#527766',tree2:'#35554d',rock:'#a9b1ab',rock2:'#77888b',road:'#a6ada8'},
-  harvest:{grass:'#c2bd8c',grassB:'#c7c294',grass2:'#a9a679',grass3:'#d8d0a5',tree:'#8b8b59',tree2:'#58664b',rock:'#a69c85',rock2:'#807b6d'},
+  coast:{grass:'#b1bd94',grassB:'#b6c29a',tree:'#4e8270',tree2:'#315e52',water:'#4d91a3',water2:'#316f87',deep:'#3b7d94',sand:'#e4d6b0',wave:'#b4d5d4',foam:'#edf0d9',treeAlt:'#7aa886'},
+  highland:{grass:'#a1b29f',grassB:'#a7b8a5',grass2:'#8b9f90',grass3:'#c0cdb6',tree:'#527766',tree2:'#35554d',rock:'#a9b1ab',rock2:'#77888b',road:'#a6ada8',pine:.65,treeAlt:'#6f9684'},
+  harvest:{grass:'#c2bd8c',grassB:'#c7c294',grass2:'#a9a679',grass3:'#d8d0a5',tree:'#8b8b59',tree2:'#58664b',rock:'#a69c85',rock2:'#807b6d',treeAlt:'#cf9a5c',altRate:3,fl:['#fff7e0','#f2c25a','#e89a6a']},
   // 눈 덮인 고원: 포근한 흰 눈, 눈 얹은 나무, 잿빛 바위
   snow:{grass:'#f2f3ef',grassB:'#ecedea',grass2:'#d9dcd8',grass3:'#ffffff',tree:'#5d8c78',tree2:'#3f6a58',trunk:'#5a4634',treeTop:'#f7fbff',
     rock:'#9aa3ad',rock2:'#6b7480',water:'#a4cde8',water2:'#86b6da',wave:'#eaf6fd',deep:'#97c3e3',foam:'#ffffff',sand:'#e9e6dd',sand2:'#cfcbc0',bank:'#c9d6e2',
@@ -464,24 +464,77 @@ const THEMES={
   ice:{grass:'#dfeaf3',grassB:'#d7e4ef',grass2:'#bfd3e3',grass3:'#f6fbff',tree:'#4f8a86',tree2:'#356a66',trunk:'#4e4a3e',treeTop:'#eef8ff',
     rock:'#8c9db0',rock2:'#5e6f84',water:'#b9dcef',water2:'#9cc8e4',wave:'#ffffff',deep:'#add4ec',foam:'#ffffff',sand:'#dfe3e4',sand2:'#c3cacd',bank:'#b5cadb',
     river:'#bcdcee',river2:'#9cc8e4',road:'#ccd6dd',road2:'#9aa8b3',road3:'#e4ebf0',plank:'#a08466',plank2:'#6e553d',plank3:'#c6a986',fl:['#ffffff','#cfe4f3','#b6d4ea'],flRate:2,sparkle:'rgba(255,255,255,.95)'},
-  // 검은 하늘: 어두운 들과 검은 물. 건물·유닛은 그대로 밝아 불 켠 듯 보인다
-  night:{grass:'#46693f',grassB:'#4b6f44',grass2:'#385634',grass3:'#587e4f',tree:'#254f2a',tree2:'#18371c',trunk:'#3a281a',
-    rock:'#625648',rock2:'#41382e',water:'#1c3152',water2:'#162844',wave:'#4a6a95',deep:'#1a2e4e',foam:'#8ea4c4',sand:'#9a9270',sand2:'#7e7659',bank:'#34522f',
-    river:'#1f3a60',river2:'#162c4c',road:'#948d76',road2:'#6b6452',road3:'#a39c85',fl:['#b9b99a','#a89850','#a07a8c'],flRate:5,sparkle:'rgba(190,210,250,.6)'},
-  // 푸른 달: 달빛에 식은 풀과 깊은 쪽빛 바다
-  bluemoon:{grass:'#58907e',grassB:'#5e9684',grass2:'#477a68',grass3:'#74aa95',tree:'#2b6652',tree2:'#1c473a',trunk:'#463827',
-    rock:'#75828a',rock2:'#4d5862',water:'#1f45a0',water2:'#19378a',wave:'#8fb0ff',deep:'#1d4098',foam:'#cfdcff',sand:'#c6c8b6',sand2:'#a6a894',bank:'#437064',
-    river:'#244fb0',river2:'#19378a',road:'#aeb0a1',road2:'#808273',road3:'#c1c3b6',fl:['#eef4ff','#b9d0ff','#d3c0ff'],flRate:4,sparkle:'rgba(215,230,255,.95)'},
-  // 달빛 항구: 은빛 달 아래 잿빛 풀과 짙은 남빛 바다
-  moonlight:{grass:'#73937a',grassB:'#7a9980',grass2:'#618368',grass3:'#8ead94',tree:'#38664c',tree2:'#264836',trunk:'#4a3b2d',
-    rock:'#83857f',rock2:'#595c56',water:'#2c4c86',water2:'#243f72',wave:'#a7bce6',deep:'#29477f',foam:'#dbe4f7',sand:'#d1cfc0',sand2:'#b1afa0',bank:'#587660',
-    road:'#bbb8a9',road2:'#898678',road3:'#cecbbe',river:'#355a98',river2:'#243f72',fl:['#f4f6ff','#d6dcf0','#c8d4ea'],flRate:4,sparkle:'rgba(240,245,255,.95)'},
-  // 들꽃: 봄빛 풀밭과 평지마다 피는 여러 색 들꽃
-  meadow:{grass:'#9ad364',grassB:'#a2d96c',grass2:'#84bf52',grass3:'#b7e283',fl:['#fff7e0','#ffd34d','#ff9fc0','#c79bff','#ffffff','#ff8a65'],flRate:1}
+  // 검은 하늘: 해 진 뒤의 들. 물 빠진 청록 풀, 연보라 길과 바위, 별빛 들꽃
+  night:{grass:'#9bb3ae',grassB:'#a1b8b3',grass2:'#82a09b',grass3:'#b9cdc6',tree:'#4d7a7c',tree2:'#33575f',trunk:'#5d5560',
+    rock:'#ada6ba',rock2:'#7c7591',snow:'#efeaf5',water:'#7c93bf',water2:'#667eae',wave:'#c6d1ea',deep:'#6d85b5',foam:'#eef0f8',sand:'#ddd8d0',sand2:'#bab4ae',bank:'#6f8f8c',
+    river:'#8aa0c9',river2:'#667eae',road:'#c1bbc9',road2:'#938ca3',road3:'#e2deea',plank:'#b3adbd',plank2:'#756e86',plank3:'#d8d3e0',
+    fl:['#fffbe0','#f7e89a','#e1d2f5','#ffffff'],flRate:3,pine:.55,treeAlt:'#6c8fa0',sparkle:'rgba(240,238,255,.9)'},
+  // 푸른달 군도: 맑은 물망초빛 바다, 박하빛 풀, 흰 모래
+  bluemoon:{grass:'#a6c8b3',grassB:'#acccb8',grass2:'#8bb09c',grass3:'#c6dfce',tree:'#4f8d7e',tree2:'#34685b',trunk:'#6b5a48',
+    rock:'#a6b0bc',rock2:'#76828f',water:'#7fa0c6',water2:'#5f82ad',wave:'#c8d9ec',deep:'#6a8cb6',foam:'#f1f5f8',sand:'#ebe6d6',sand2:'#c9c4b1',bank:'#74a08c',
+    river:'#8fafd0',river2:'#6a8cb6',road:'#bcc3c7',road2:'#8c969e',road3:'#e1e6e4',fl:['#ffffff','#d5e3ff','#e6d8ff','#fff0b8'],flRate:3,treeAlt:'#79b3a2',sparkle:'rgba(255,255,255,.95)'},
+  // 달빛 항구: 라일락빛 저녁 바다, 살구빛 모래, 차분한 올리브 풀
+  moonlight:{grass:'#b4c2a6',grassB:'#b9c7ac',grass2:'#9aab8d',grass3:'#d0dac2',tree:'#5c8873',tree2:'#3f6657',trunk:'#6b5647',
+    rock:'#ada7b0',rock2:'#7d7787',water:'#9896bf',water2:'#7c7aa8',wave:'#d5d3e8',deep:'#8583b0',foam:'#f5f2f8',sand:'#eeddd0',sand2:'#cdbbae',bank:'#84a08a',
+    road:'#c7c0bb',road2:'#978f8e',road3:'#e5e0d9',river:'#a5a3ca',river2:'#8583b0',fl:['#fff6f1','#f7ccd7','#e4d2f1','#ffe9b0'],flRate:3,treeAlt:'#8fae84',sparkle:'rgba(255,250,255,.95)'},
+  // 들꽃: 연둣빛 풀밭과 평지마다 피는 여러 색 들꽃
+  meadow:{grass:'#acd08d',grassB:'#b2d594',grass2:'#92b976',grass3:'#c9e3ab',tree:'#5f9468',tree2:'#3f6f4f',fl:['#fff7e0','#ffd972','#ffb0c8','#cfb0f5','#ffffff','#ffa98a'],flRate:1,treeAlt:'#8fbf78'},
+  // 첫 들판: 갓 돋은 봄 풀과 분홍 들꽃, 맑은 개울
+  spring:{grass:'#b3ca94',grassB:'#b8cf9a',grass2:'#99b57c',grass3:'#cfe0b0',tree:'#5f8f66',tree2:'#3f6a50',river:'#78b4c2',river2:'#5795a8',bank:'#7fa27a',
+    fl:['#fff7e0','#ffc2d2','#ffe08a','#ffffff'],flRate:2,treeAlt:'#f0b8c6',altRate:5},
+  // 쌍둥이 다리: 물가의 서늘한 풀과 옥빛 강
+  brook:{grass:'#a5c0a3',grassB:'#abc5a9',grass2:'#8ba98b',grass3:'#c3d8bf',tree:'#4f8068',tree2:'#33604f',river:'#72b3bd',river2:'#5094a3',wave:'#c4e3e2',bank:'#6f9a84',
+    fl:['#ffffff','#d6ecf2','#ffe9a6'],flRate:4,treeAlt:'#79a88e'},
+  // 숲속 오솔길: 이끼 낀 풀과 짙은 청록 숲
+  woodland:{grass:'#9db58b',grassB:'#a3ba91',grass2:'#84a074',grass3:'#bccfa6',tree:'#4a7b60',tree2:'#2f5847',trunk:'#6e5a44',rock:'#a3a898',rock2:'#757f72',
+    road:'#b3b3a3',road2:'#868a79',road3:'#dcdcc8',fl:['#ffffff','#f6e6b0','#e9c0a0'],flRate:5,pine:.45,treeAlt:'#6f9a62'},
+  // 세 갈래 길: 볕 든 들과 보랏빛 들꽃
+  heath:{grass:'#b7bd96',grassB:'#bcc29c',grass2:'#9da77f',grass3:'#d2d6b2',tree:'#6b8c62',tree2:'#48684d',rock:'#aaa69a',rock2:'#7c7b73',
+    fl:['#ffffff','#cdb0ea','#e9b6d2','#f3e39a'],flRate:2,treeAlt:'#9aa86a'},
+  // 강 삼각주: 물기 많은 풀과 옥빛 강줄기
+  delta:{grass:'#abc69c',grassB:'#b1cba2',grass2:'#90ae84',grass3:'#c8dcb8',tree:'#548a68',tree2:'#376651',river:'#68adb8',river2:'#488d9d',wave:'#c0e2e0',bank:'#739f82',
+    water:'#5a9fae',water2:'#3f8196',deep:'#4a8ea0',sand:'#e2d8b4',fl:['#ffffff','#ffe59a','#bfe3e0'],flRate:4,treeAlt:'#82b08a'},
+  // 하늘 기지: 바람 부는 푸른 기의 풀과 밝은 활주로
+  breeze:{grass:'#aac4b0',grassB:'#b0c9b6',grass2:'#8fac98',grass3:'#c8dccb',tree:'#528372',tree2:'#356257',rock:'#b0b9be',rock2:'#7f8b93',
+    road:'#b4bcbd',road2:'#858f93',road3:'#e6e9e2',fl:['#ffffff','#d8e6f5','#ffeaa8'],flRate:4,pine:.3,treeAlt:'#7aa894'},
+  // 십자 도로: 마을 둘레의 따뜻한 풀과 흙빛 길
+  town:{grass:'#bac09a',grassB:'#bfc5a0',grass2:'#a0a983',grass3:'#d5d9b6',tree:'#638a5f',tree2:'#44674b',road:'#b9b3a6',road2:'#8b867b',road3:'#e6e0cc',
+    fl:['#fff7e0','#ffd072','#ffb9a8','#ffffff'],flRate:3,treeAlt:'#a9a860'},
+  // 바위 고개: 볕에 바랜 모랫빛 바위
+  granite:{grass:'#aab49c',grassB:'#b0b9a2',grass2:'#929f88',grass3:'#c8cfb6',tree:'#5a7c62',tree2:'#3c5b4b',rock:'#b8ad9c',rock2:'#877d70',snow:'#f3ede0',road:'#b1aea4',
+    fl:['#ffffff','#f1dfa0'],flRate:5,pine:.6,treeAlt:'#7f9a6c'},
+  // 겹겹 산성: 이끼 낀 성돌과 짙은 솔숲
+  moss:{grass:'#9fb596',grassB:'#a5ba9c',grass2:'#879f80',grass3:'#bccfb0',tree:'#4a7860',tree2:'#305748',rock:'#a2ab9f',rock2:'#727f78',road:'#a9b0a6',
+    fl:['#ffffff','#dfe8b0'],flRate:5,pine:.7,treeAlt:'#6c9a70'},
+  // 모래톱 해안: 옥빛 얕은 바다와 볕 든 모래
+  lagoon:{grass:'#b4c296',grassB:'#b9c79c',tree:'#538a6c',tree2:'#356654',water:'#5aa5a8',water2:'#3d858f',deep:'#48939c',sand:'#ead9ae',sand2:'#c6b68b',wave:'#bfe2da',foam:'#f1f3dc',
+    river:'#72b5b6',river2:'#4f979d',fl:['#fff7e0','#ffd972','#ffc0b0'],flRate:3,treeAlt:'#86b07a'},
+  // 호수 마을: 하늘 비친 맑은 호수
+  lake:{grass:'#aec294',grassB:'#b4c79a',tree:'#52826b',tree2:'#346053',water:'#6aa3c2',water2:'#4c85a8',deep:'#5a94b6',sand:'#e3d8b6',wave:'#c6e0ea',foam:'#f0f4ea',
+    river:'#7db3cd',river2:'#5a94b6',fl:['#ffffff','#ffe59a','#d6e8f5'],flRate:3,treeAlt:'#7fae86'},
+  // 두 섬 다리: 물살 센 해협의 잿빛 도는 푸른 바다
+  strait:{grass:'#adbb98',grassB:'#b3c09e',tree:'#4f7f70',tree2:'#325d54',water:'#5c8fae',water2:'#3f7194',deep:'#4b7fa1',sand:'#e0d5b4',wave:'#bcd6e2',foam:'#eef1e2',
+    river:'#74a6c0',river2:'#4f86a6',fl:['#ffffff','#f3e3a0'],flRate:4,pine:.35,treeAlt:'#76a08c'},
+  // 쌍둥이 섬: 산호초 둘레의 박하빛 바다와 흰 모래
+  atoll:{grass:'#b0c79a',grassB:'#b6cca0',grass2:'#96b082',grass3:'#cddfb6',tree:'#4f8c72',tree2:'#33695a',water:'#62b0b1',water2:'#429097',deep:'#4f9ea4',sand:'#efe3bf',sand2:'#cdbf98',wave:'#c6e8de',foam:'#f5f6e2',
+    river:'#7cc0bd',river2:'#55a0a2',fl:['#ffffff','#ffd0c0','#ffe59a'],flRate:3,treeAlt:'#8cba80'},
+  // 긴 해안선: 한낮의 엷은 하늘빛 바다와 볕 든 모래
+  shore:{grass:'#b9bf98',grassB:'#bec49e',grass2:'#a0a981',grass3:'#d4d8b4',tree:'#5c8a68',tree2:'#3d6652',water:'#6ea2ba',water2:'#487c9c',deep:'#598ca9',sand:'#ecdab8',sand2:'#c9b792',wave:'#c9e0e8',foam:'#f4f2e2',
+    river:'#84b4c8',river2:'#5d92ac',fl:['#fff7e0','#ffcf8a','#ffffff'],flRate:3,treeAlt:'#9aae70'},
+  // 최후의 전선: 흐린 날의 잿빛 도는 풀과 바다
+  front:{grass:'#a8b59c',grassB:'#aebaa2',grass2:'#8f9f86',grass3:'#c4cfb8',tree:'#507a6a',tree2:'#345a50',rock:'#a5a9a8',rock2:'#757f84',water:'#5f8f9f',water2:'#41718a',deep:'#4c7d92',sand:'#dcd3b6',wave:'#b8d0d4',foam:'#e9eede',
+    road:'#a9aeac',river:'#74a1ae',river2:'#527f92',fl:['#ffffff','#e8dca0'],flRate:5,pine:.4,treeAlt:'#6f9480'},
+  // 포병 고지: 붉은 기 도는 바위와 마른 풀
+  ridge:{grass:'#afb79a',grassB:'#b5bca0',grass2:'#96a184',grass3:'#cbd1b4',tree:'#5a7d62',tree2:'#3c5c4b',rock:'#b6aaa2',rock2:'#857a76',snow:'#f3ece4',road:'#b0aca4',
+    fl:['#ffffff','#f0d898','#e8b8a0'],flRate:4,pine:.5,treeAlt:'#8a9c66'}
 };
 let TC=TC0;
 function setTheme(name){ TC=name&&THEMES[name]?Object.assign({},TC0,THEMES[name]):TC0; }
 function mix(a,b,t){ const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16);return '#'+[16,8,0].map(n=>Math.round(((A>>n)&255)*(1-t)+((B>>n)&255)*t).toString(16).padStart(2,'0')).join(''); }
+/* 풀빛 얼룩에 쓰는 낮은 주파수 값. 22px 격자의 난수를 부드럽게 잇고 11px 결을 조금 얹는다(0–1). */
+function patch(px,py){ const oct=(s,k)=>{ const gx=px/s, gy=py/s, x0=Math.floor(gx), y0=Math.floor(gy), fx=gx-x0, fy=gy-y0, u=fx*fx*(3-2*fx), v=fy*fy*(3-2*fy);
+    const r=(a,b)=>(hash(a,b,k)&1023)/1023; return (r(x0,y0)*(1-u)+r(x0+1,y0)*u)*(1-v)+(r(x0,y0+1)*(1-u)+r(x0+1,y0+1)*u)*v; };
+  return oct(22,71)*.7+oct(11,72)*.3; }
 const isWater=t=>t==='sea'||t==='reef'||t==='river'||t==='shoal'||t==='bridge';
 const seaLike=t=>t==='sea'||t==='reef';
 function drawTerrain(g,map,x,y){
@@ -505,11 +558,20 @@ function drawTerrain(g,map,x,y){
       if(U&&L) round(c,a); if(U&&Rt) round(e,a); if(D&&L) round(c,b); if(D&&Rt) round(e,b);
       for(const [on,rx,ry] of dg){ if(!on) continue; const p=rx?e:c, q=ry?b:a, v=Math.floor(Math.sqrt(p*p+q*q)+.3); set(v,ry?'D':'U'); }
       return [d,side]; }; };
-  const grass=()=>{ R(0,0,T,T,(x+y)%2?TC.grass:mix(TC.grass,TC.grassB,.45));
+  const grass=()=>{ const base=(x+y)%2?TC.grass:mix(TC.grass,TC.grassB,.45); R(0,0,T,T,base);
     const h=hash(x,y,1), dk=mix(TC.grass,TC.grass2,.6), lt=mix(TC.grass,TC.grass3,.6);
-    // 풀포기: 짧은 풀잎 두세 가닥
+    // 풀빛 얼룩: 여러 칸에 걸친 밝고 어두운 자리를 2×2 점으로 깔고, 가장자리는 성기게 푼다
+    const pl=mix(base,TC.grass3,.3), pd=mix(base,TC.grass2,.26);
+    for(let j=0;j<T;j+=2) for(let i=0;i<T;i+=2){ const n=patch(X+i,Y+j), e=((i+j)>>1)%2===0;
+      if(n>.66||(n>.6&&e)){ g.fillStyle=pl; g.fillRect(X+i,Y+j,2,2); } else if(n<.32||(n<.38&&e)){ g.fillStyle=pd; g.fillRect(X+i,Y+j,2,2); } }
+    // 꾸밈: 풀포기, 긴 풀잎, 자갈, 클로버, 작은 덤불 가운데 하나
     const tuft=(a,b)=>{ P(a,b+1,dk); P(a+1,b,dk); P(a+2,b+1,dk); P(a+1,b-1,lt); };
-    tuft(2+h%10,3+(h>>>4)%10); if((h>>>8)%3===0) tuft(2+(h>>>10)%10,3+(h>>>14)%10);
+    const a=2+h%10, b=3+(h>>>4)%10, kind=(h>>>26)%10;
+    if(kind<4){ tuft(a,b); if((h>>>8)%3===0) tuft(2+(h>>>10)%10,3+(h>>>14)%10); }
+    else if(kind<6){ P(a,b,dk); P(a,b+1,dk); P(a+1,b-1,lt); P(a+2,b,dk); P(a+2,b+1,dk); P(a+4,b+1,dk); P(a+3,b-1,lt); }
+    else if(kind===6){ const rk=mix(TC.rock,TC.grass,.25); R(a,b,2,1,rk); P(a+1,b+1,mix(TC.rock2,TC.grass,.3)); P(a,b-1,mix(rk,'#ffffff',.3)); P(a+4,b+2,rk); }
+    else if(kind===7){ P(a,b,lt); P(a+1,b+1,lt); P(a+2,b,lt); P(a+1,b-1,lt); P(a+1,b,dk); }
+    else if(kind===8){ const bs=mix(TC.tree,TC.grass,.35); R(a,b,3,2,bs); P(a+1,b-1,bs); P(a,b,mix(bs,TC.grass3,.5)); R(a,b+2,3,1,mix(base,TC.tree2,.22)); }
     R((h>>>18)%11+2,(h>>>22)%12+2,2,1,lt);
     // 바다로 튀어나온 땅 모서리는 모래로 한 점 굴린다
     const w=(dx,dy)=>seaT(at(dx,dy));
@@ -554,13 +616,20 @@ function drawTerrain(g,map,x,y){
       if(!a&&!b){ for(let i=0;i<=B;i++) for(let j=0;j<=B;j++) Q(i,j,TC.grass); Q(B+1,B,TC.grass); Q(B,B+1,TC.grass); Q(B+1,B+1,edge); Q(B+2,B,edge); Q(B,B+2,edge); }
       else if(a&&b&&!conn(at(sx?1:-1,sy?1:-1))){ for(let i=0;i<B;i++) for(let j=0;j<B;j++) Q(i,j,TC.grass); for(let i=0;i<B;i++){ Q(i,B,edge); Q(B,i,edge); } Q(B-1,B-1,edge); } }
     return {up,dn,lf,rt}; };
-  if(t==='plain'){ grass(); const h=hash(x,y,11), F=TC.fl; if(h%TC.flRate===0){ const fx=2+h%11, fy=3+(h>>>5)%10; R(fx,fy,1,1,F[0]); R(fx+1,fy+1,1,1,F[1+(h>>>9)%(F.length-1)]); }
+  if(t==='plain'){ grass(); const h=hash(x,y,11), F=TC.fl; if(h%TC.flRate===0){ const fx=2+h%11, fy=3+(h>>>5)%10, c1=F[1+(h>>>9)%(F.length-1)], v=(h>>>24)%4;
+      if(v===0){ P(fx+1,fy,F[0]); P(fx,fy+1,F[0]); P(fx+2,fy+1,F[0]); P(fx+1,fy+2,F[0]); P(fx+1,fy+1,c1); }   // 네 잎 꽃
+      else if(v===1){ P(fx,fy,c1); P(fx+3,fy+2,F[0]); P(fx+1,fy+4,c1); }                                       // 흩어진 꽃 셋
+      else { R(fx,fy,1,1,F[0]); R(fx+1,fy+1,1,1,c1); } }
     if(TC.flRate===1&&h%2){ const fx=1+(h>>>13)%12, fy=1+(h>>>17)%12; R(fx,fy,1,1,F[1+(h>>>21)%(F.length-1)]); R(fx+1,fy,1,1,F[0]); } }
   else if(t==='forest'){ grass(); const pp={...propPal(0),k:mix(TC.tree2,'#23313c',.3)}, f=(dx,dy)=>at(dx,dy)==='forest';
     // 숲 그늘: 나무 밑을 어둡게 깔고 이웃한 숲과 이어 붙인다
     const sd=mix(TC.grass,TC.tree2,.3); R(2,9,12,5,sd); R(1,10,14,3,sd); if(f(-1,0)) R(0,10,2,3,sd); if(f(1,0)) R(14,10,2,3,sd); if(f(0,1)) R(3,14,10,2,sd); if(f(0,-1)) R(3,0,10,2,sd);
     const lay=[[[5,-3],[0,3],[8,4]],[[1,-3],[8,-2],[4,4]],[[6,-3],[0,1],[9,3],[4,5]],[[0,-2],[8,-3],[3,3],[9,5]]][hash(x,y,13)%4];
-    for(const [a,b] of lay) stamp(g,PROP.tree,X+a,Y+b,pp); }
+    // 나무마다 종류(둥근 나무·침엽수)와 잎 색을 달리한다. 침엽수는 무리 지어 선다
+    const grove=hash(x>>1,y>>1,31)%100;
+    lay.forEach(([a,b],i)=>{ const hh=hash(x,y,40+i), pine=(grove*.6+(hh%100)*.4)<TC.pine*100, alt=TC.treeAlt&&(hh>>>8)%TC.altRate===0;
+      const q=alt?{...pp,b:TC.treeAlt,c:mix(TC.treeAlt,TC.tree2,.5),a:TC.treeTop||mix(TC.treeAlt,'#ffffff',.38)}:(hh>>>12)%3===0?{...pp,b:mix(TC.tree,TC.tree2,.3),c:mix(TC.tree2,'#23313c',.12)}:pp;
+      if(pine) stamp(g,PROP.pine,X+a,Y+b-1,q); else stamp(g,PROP.tree,X+a,Y+b,q); }); }
   else if(t==='mountain'){ grass(); const k=mix(TC.rock2,'#23313c',.45);
     stamp(g,hash(x,y,9)%2?PROP.mountain:PROP.mountain2,X,Y-4,{...propPal(0),k,w:TC.snow,x:mix(TC.snow,TC.rock,.4),v:mix(TC.rock,TC.snow,.4),D:mix(TC.rock2,'#23313c',.22),G:mix(TC.grass,TC.tree2,.35)}); }
   else if(t==='road'||t==='bridge'||t==='river'){
@@ -626,7 +695,9 @@ mountain2:[
 '..kwwk.kvvwxRk..','..kwwxkvvvrxRRk.','.kvwwxxkvvrRRDk.','.kvvvrRkvrrRRDk.','kvvvrrRRkrrRRDDk','kvvvrrRRkrRRRDDk',
 'kvvrvrRRDkRRRDDk','kvvrrvRRDkRRRDDk','kvvrrrRRRDkRRDDk','kkvrrkkRRDkkRDDk','.GGkkGGkkkGGkkk.'],
 tree:[
-'...k...','..kak..','.kaabk.','kaabbbk','.kbbck.','kbbbcck','.kccck.','..ktk..']
+'...k...','..kak..','.kaabk.','kaabbbk','.kbbck.','kbbbcck','.kccck.','..ktk..'],
+pine:[
+'...k...','..kak..','..kbk..','.kabck.','.kbbck.','kabbcck','kbbbcck','.kkckk.','..ktk..']
 };
 function stamp(g,rows,X,Y,pal){
   for(let y=0;y<rows.length;y++){ const r=rows[y];
@@ -643,7 +714,10 @@ function drawProperty(g,cell,X,Y,at){
   stamp(g,PROP[t],X,Y-4,pal);
 }
 function themeOf(map){ const D=root.DH_DATA, m=D&&D.MAPS.find(m=>m.id===map.id), explicit=map.theme||(m&&m.theme);
-  return explicit||([3,7,9,11,15,18,19,20,24].includes(map.id)?'coast':[4,10,17,22].includes(map.id)?'highland':map.id===23?'harvest':null); }
+  return explicit||THEME_OF[map.id]||null; }
+/* 지도마다 색조를 달리 준다. 타일 모양은 같고 색과 꾸밈의 비율이 달라진다. */
+const THEME_OF={2:'spring',3:'coast',4:'highland',5:'brook',6:'woodland',7:'lagoon',8:'heath',9:'lake',10:'granite',11:'strait',12:'delta',13:'breeze',14:'town',
+  15:'coast',17:'moss',18:'atoll',19:'shore',20:'front',22:'ridge',23:'harvest',24:'coast'};
 function terrainLayer(map){
   setTheme(themeOf(map));
   const c=mk(map.W*T,map.H*T+PAD), g=c.getContext('2d'); g.translate(0,PAD);

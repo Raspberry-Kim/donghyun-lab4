@@ -40,8 +40,34 @@ const coCard=c=>`<article><h4>${c.id} · ${c.name}<small>${c.role}</small></h4><
 $('#co-grid').innerHTML=COS.filter(c=>!c.army).map(coCard).join('');
 $('#co-grid-bm').innerHTML=COS.filter(c=>c.army===2).map(coCard).join('');
 const MT={foot:'보병',mech:'기계화',tread:'궤도',tire:'바퀴',air:'항공',ship:'함선',lander:'함선·모래톱'};
-$('#unit-table').innerHTML='<thead><tr><th>병종</th><th>가격</th><th>이동</th><th>이동 유형</th><th>연료</th><th>탄약</th><th>사거리</th><th>생산</th></tr></thead><tbody>'+
-  UNIT_ORDER.map(t=>{const d=UNITS[t];const where=Object.keys(BUILD).find(k=>BUILD[k].includes(t));return `<tr><td>${d.name}</td><td>${won(d.cost)}</td><td>${d.move}</td><td>${MT[d.mt]}</td><td>${d.fuel}${d.daily?` (−${d.daily}/일)`:''}</td><td>${d.ammo||'—'}</td><td>${d.range?(d.range[0]===d.range[1]?d.range[0]:d.range.join('~')):'—'}</td><td>${{factory:'공장',airport:'공항',port:'항구'}[where]}</td></tr>`;}).join('')+'</tbody>';
+/* 병종표: 그림과 한 줄 쓰임새를 수치 앞에 둔다. */
+const UNIT_NOTE={
+  inf:'값이 싸다. 건물을 점령한다.',
+  mech:'바주카로 전차를 친다. 산과 강에서도 느려지지 않는다. 건물을 점령한다.',
+  recon:'가장 멀리 달린다. 보병에 강하고 전차에 약하다.',
+  tank:'값과 힘이 고른 주력이다.',
+  md:'느리지만 두껍고 세다.',
+  neo:'가장 센 전차다. 연료도 넉넉하다.',
+  apc:'보병 하나를 태운다. 이웃 아군의 연료·탄약을 매일 채운다.',
+  art:'2~3칸 밖을 쏜다. 움직인 날에는 쏘지 못한다.',
+  rocket:'3~5칸 밖을 쏜다. 붙어 온 적은 치지 못한다.',
+  aa:'헬기와 비행기를 잡는다. 보병에도 강하다.',
+  missile:'3~5칸 밖의 항공 유닛만 쏜다.',
+  fighter:'항공 유닛만 잡는다. 가장 빠르다.',
+  bomber:'땅과 바다의 유닛을 크게 부순다. 항공 유닛은 치지 못한다.',
+  stealth:'땅·바다·하늘을 모두 친다. 은폐하면 전투기와 스텔스기에게만 맞는다.',
+  bcopter:'값싼 항공 화력이다. 대공전차 곁은 피한다.',
+  tcopter:'보병 하나를 태워 산과 바다를 넘는다.',
+  bship:'2~6칸 밖의 땅과 바다를 쏜다.',
+  cruiser:'잠수함과 항공 유닛을 잡는다. 헬기 둘을 싣는다.',
+  lander:'보병이나 차량 둘을 싣고 모래톱에 댄다.',
+  sub:'배를 잡는다. 잠항하면 잠수함과 순양함에게만 맞는다.',
+  carrier:'3~8칸 밖의 항공 유닛을 쏜다. 항공 유닛 둘을 싣는다.',
+  bboat:'보병 둘을 싣는다. 이웃 아군 하나를 수리한다.'
+};
+$('#unit-table').innerHTML='<thead><tr><th>병종</th><th>쓰임</th><th>가격</th><th>이동</th><th>이동 유형</th><th>연료</th><th>탄약</th><th>사거리</th><th>생산</th></tr></thead><tbody>'+
+  UNIT_ORDER.map(t=>{const d=UNITS[t];const where=Object.keys(BUILD).find(k=>BUILD[k].includes(t));return `<tr><td><span class="unit-cell"><canvas width="16" height="16" class="on-${d.cls==="ship"?"sea":d.cls==="plane"||d.cls==="copter"?"sky":"land"}" data-unit="${t}" role="img" aria-label="${d.name} 그림"></canvas><b>${d.name}</b></span></td><td class="unit-note">${UNIT_NOTE[t]||''}</td><td>${won(d.cost)}</td><td>${d.move}</td><td>${MT[d.mt]}</td><td>${d.fuel}${d.daily?` (−${d.daily}/일)`:''}</td><td>${d.ammo||'—'}</td><td>${d.range?(d.range[0]===d.range[1]?d.range[0]:d.range.join('~')):'—'}</td><td>${{factory:'공장',airport:'공항',port:'항구'}[where]}</td></tr>`;}).join('')+'</tbody>';
+document.querySelectorAll('#unit-table canvas').forEach(c=>{ const g=c.getContext('2d'); g.imageSmoothingEnabled=false; g.drawImage(R.sprite(c.dataset.unit,1),0,0); });
 
 /* ---------- 동현랭 편집기(동현랭 시리즈와 같은 모양) ---------- */
 for(const ex of examples){const o=document.createElement('option');o.value=ex.id;o.textContent=ex.title;$('#example').append(o);}
